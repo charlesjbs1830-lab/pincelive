@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#5b3f9a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Pincelive</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M6 4h12a8 8 0 0 1 0 16h-6v8H6z" fill="#5b3f9a"/><circle cx="17" cy="12" r="3" fill="#fff"/></svg><span>Pince<b>live</b></span></div>
+  <button id="btnBack" class="icon hidden" aria-label="Voltar">←</button>
+</header>
+
+<main id="app"></main>
+
+<button id="fab" class="fab" aria-label="Adicionar">+</button>
+
+<!-- Modal -->
+<div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
+
+<!-- Tracing -->
+<section id="tracing" class="tracing hidden">
+  <video id="cam" autoplay playsinline muted></video>
+  <div id="stage"><img id="ref" alt=""></div>
+  <canvas id="gridc"></canvas>
+  <div id="lockLayer" class="hidden"><span>🔒 toque 2x para desbloquear</span></div>
+  <div id="bar" class="bar">
+    <div class="row">
+      <div class="seg"><button id="mLight" class="on">Mesa de luz</button><button id="mCam">Câmara</button></div>
+      <button id="tClose" class="pill">Fechar</button>
+    </div>
+    <div class="row sl"><label>Opacidade <input id="sOp" type="range" min="5" max="100" value="40"></label></div>
+    <div class="row sl"><label>Rotação <input id="sRot" type="range" min="-180" max="180" value="0"></label></div>
+    <div class="row tools">
+      <button id="tContrast">Contraste</button>
+      <button id="tMirror">Espelho</button>
+      <button id="tGrid">Grelha</button>
+      <button id="tReset">Centralizar</button>
+      <button id="tLock">🔒 Travar</button>
+      <button id="tHide">Ocultar</button>
+    </div>
+    <div class="row"><button id="tDone" class="primary">Concluir etapa ✓</button></div>
+  </div>
+  <button id="showBar" class="showbar hidden">☰</button>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
